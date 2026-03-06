@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Приглашение</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ffd6e7,#fff5f8);
+overflow:hidden;
+}
+
+/* стартовый экран */
+
+#startScreen{
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff4d8d,#ff9fc4);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+z-index:10;
+}
+
+.neon{
+font-size:48px;
+text-shadow:
+0 0 10px #fff,
+0 0 20px #ff4d8d,
+0 0 40px #ff4d8d;
+}
+
+.envelope{
+font-size:90px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+}
+
+#openBtn{
+margin-top:20px;
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d8d;
+}
+
+/* карточка */
+
+.container{
+display:none;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.card{
+background:white;
+color:#444;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+max-width:400px;
+text-align:center;
+}
+
+h2{
+color:#ff4d8d;
+}
+
+button{
+margin-top:10px;
+padding:14px;
+border:none;
+border-radius:25px;
+background:#ff4d8d;
+color:white;
+font-size:16px;
+width:100%;
+cursor:pointer;
+}
+
+#coming{
+background:#ff2f78;
+display:none;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+}
+
+/* таймер */
+
+#countdown{
+font-size:18px;
+margin-top:10px;
+color:#ff4d8d;
+font-weight:bold;
+}
+
+/* розы */
+
+.petal{
+position:absolute;
+top:-50px;
+font-size:22px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+/* сердечки */
+
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+/* блестки */
+
+.sparkle{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:spark 2s infinite;
+}
+
+@keyframes spark{
+0%{opacity:0}
+50%{opacity:1}
+100%{opacity:0}
+}
+
+/* салют */
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+background:gold;
+border-radius:50%;
+animation:explode 1s forwards;
+}
+
+@keyframes explode{
+to{
+transform:scale(12);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="chest-8marta.mp3" type="audio/mpeg">
+</audio>
+
+<div id="startScreen">
+
+<div class="neon">8 Марта</div>
+
+<div class="envelope">💌</div>
+
+<p>У вас новое приглашение</p>
+
+<button id="openBtn">Открыть</button>
+
+</div>
+
+<div class="container" id="main">
+
+<div class="card">
+
+<h2>С праздником 🌸</h2>
+
+<p>
+Дорогие девушки,<br>
+мы приглашаем вас на праздничный вечер ❤️
+</p>
+
+<p>
+📅 9 марта<br>
+🕕 18:00
+</p>
+
+<p>
+📍 Ресторан ParkView
+</p>
+
+<p style="color:#ff4d8d;font-weight:bold;">
+✨ Всех ждём! ✨
+</p>
+
+<div id="countdown"></div>
+
+<button onclick="showAddress()">
+Посмотреть адрес 📍
+</button>
+
+<button onclick="showComing()">
+Принять приглашение 💌
+</button>
+
+<button id="coming" onclick="fireworks()">
+Я приду ❤️
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* открыть приглашение */
+
+openBtn.onclick=function(){
+
+startScreen.style.display="none"
+main.style.display="flex"
+
+music.volume=0
+music.play()
+
+let fade=setInterval(()=>{
+if(music.volume<1){
+music.volume+=0.05
+}
+},200)
+
+}
+
+/* показать кнопку */
+
+function showComing(){
+coming.style.display="block"
+}
+
+/* открыть карту */
+
+function showAddress(){
+window.open("https://maps.google.com/?q=ParkView+Restaurant+Bauyrzhan+Momyshuly+20/9")
+}
+
+/* салют */
+
+function fireworks(){
+
+for(let i=0;i<30;i++){
+
+const f=document.createElement("div")
+f.className="firework"
+
+f.style.left=Math.random()*100+"vw"
+f.style.top=Math.random()*80+"vh"
+
+document.body.appendChild(f)
+
+setTimeout(()=>f.remove(),1000)
+
+}
+
+alert("Отлично! Ждём вас ❤️")
+
+}
+
+/* таймер */
+
+function updateCountdown(){
+
+const eventDate=new Date("March 9, 2026 18:00:00").getTime()
+const now=new Date().getTime()
+
+const diff=eventDate-now
+
+const days=Math.floor(diff/(1000*60*60*24))
+const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60))
+const minutes=Math.floor((diff%(1000*60*60))/(1000*60))
+
+document.getElementById("countdown").innerHTML=
+"До встречи осталось: "+days+"д "+hours+"ч "+minutes+"м"
+
+}
+
+setInterval(updateCountdown,1000)
+
+/* розы */
+
+function petal(){
+
+const p=document.createElement("div")
+p.className="petal"
+p.innerHTML="🌹"
+
+p.style.left=Math.random()*100+"vw"
+p.style.animationDuration=(4+Math.random()*4)+"s"
+
+document.body.appendChild(p)
+
+setTimeout(()=>p.remove(),8000)
+
+}
+
+setInterval(petal,400)
+
+/* сердечки */
+
+function heart(){
+
+const h=document.createElement("div")
+h.className="heart"
+h.innerHTML="💖"
+
+h.style.left=Math.random()*100+"vw"
+h.style.fontSize=(14+Math.random()*20)+"px"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),6000)
+
+}
+
+setInterval(heart,900)
+
+/* блестки */
+
+function sparkle(){
+
+const s=document.createElement("div")
+s.className="sparkle"
+
+s.style.left=Math.random()*100+"vw"
+s.style.top=Math.random()*100+"vh"
+
+document.body.appendChild(s)
+
+setTimeout(()=>s.remove(),2000)
+
+}
+
+setInterval(sparkle,200)
+
+</script>
+
+</body>
+</html>
